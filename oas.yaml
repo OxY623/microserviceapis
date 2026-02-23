@@ -1,0 +1,64 @@
+components:
+schemas:
+  OrderItemSchema:
+    title: OrderItemSchema
+    type: object
+    required:
+      - product_id
+      - product_name
+      - size
+    properties:
+      product_id:
+        type: integer
+        format: uuid
+      product_name:
+        type: string
+      quantity:
+        type: integer
+        default: 1
+        minimum: 1
+      size:
+        type: string
+        enum:
+          - S
+          - M
+          - L
+          - XL
+
+  CreateOrderSchema:
+    title: CreateOrderSchema
+    type: object
+    required:
+      - order
+    properties:
+      order:
+        type: array
+        items:
+          $ref: '#/components/schemas/OrderItemSchema'
+
+  GetOrderSchema:
+    title: GetOrderSchema
+    type: object
+    required:
+      - id
+      - order
+      - created_at
+      - status
+    properties:
+      id:
+        type: integer
+        format: uuid
+      created_at:
+        type: string
+        format: date-time
+      status:
+        type: string
+        enam:
+          - pending
+          - processing
+          - completed
+          - cancelled
+      order:
+        type: array
+        items:
+          $ref: '#/components/schemas/OrderItemSchema'
